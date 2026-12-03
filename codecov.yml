@@ -14,3 +14,5 @@ ignore:
   - "benches/**"
   - "fuzz/**"
   - "apidoc/**"
+
+comment: false
