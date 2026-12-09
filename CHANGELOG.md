@@ -70,4 +70,5 @@ Rust (`#![forbid(unsafe_code)]`, `no_std + alloc`, MSRV 1.89, edition 2024).
 - Passed `CROSS_CONTAINER_OPTS: --security-opt seccomp=unconfined` in the `i686`
   CI job and bumped `archmage` to `0.9.33` / `zenbench` dev-dep to `0.1.11`.
 - Enabled release-tag triggers (`tags: ['v*']`) and private-fork owner guards on
-  CI workflows.
+  CI workflows; trimmed the 32-shard runtime powerset to depth-2 compile checks
+  plus targeted `no_std`/SIMD runs.
