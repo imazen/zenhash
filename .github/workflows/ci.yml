@@ -3,10 +3,11 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
-  # publish.yml runs the whole matrix at the release commit.
+  # publish.yml can also invoke the full matrix manually.
   workflow_call:
 
 # Key on github.ref (set for pushes and PRs) so a new push cancels the run it supersedes.
@@ -20,6 +21,7 @@ env:
 
 jobs:
   test:
+    if: github.repository_owner == 'imazen'
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -56,6 +58,7 @@ jobs:
           CARGO_TARGET_DIR: ${{ runner.temp }}/zenhash-native
 
   i686:
+    if: github.repository_owner == 'imazen'
     name: Test (i686-unknown-linux-gnu, cross)
     runs-on: ubuntu-latest
     env:
@@ -74,6 +77,7 @@ jobs:
       - run: cross test --target i686-unknown-linux-gnu --no-default-features --features xxh3
 
   big-endian:
+    if: github.repository_owner == 'imazen'
     name: Test (s390x big-endian, cross)
     runs-on: ubuntu-latest
     steps:
@@ -90,6 +94,7 @@ jobs:
       - run: cross test --target s390x-unknown-linux-gnu --all-features
 
   wasm:
+    if: github.repository_owner == 'imazen'
     name: WASM (wasm32-unknown-unknown check, wasm32-wasip1 tests)
     runs-on: ubuntu-latest
     env:
@@ -130,6 +135,7 @@ jobs:
           CARGO_TARGET_WASM32_WASIP1_RUNNER: wasmtime -Wwide-arithmetic=y
 
   no-std:
+    if: github.repository_owner == 'imazen'
     name: no_std (thumbv7em-none-eabihf)
     runs-on: ubuntu-latest
     steps:
@@ -146,6 +152,7 @@ jobs:
       - run: cargo check --target thumbv7em-none-eabihf --no-default-features --features fxhash
 
   msrv:
+    if: github.repository_owner == 'imazen'
     name: MSRV (rust-version from Cargo.toml)
     runs-on: ubuntu-latest
     steps:
@@ -156,6 +163,7 @@ jobs:
       - run: cargo hack check --rust-version --all-features
 
   features:
+    if: github.repository_owner == 'imazen'
     name: Feature powerset
     runs-on: ubuntu-latest
     steps:
@@ -195,6 +203,7 @@ jobs:
           diff -u tests/reference/fnv-bases.txt target/fnv-bases.txt
 
   stability-configs:
+    if: github.repository_owner == 'imazen'
     name: Runtime feature powerset (${{ matrix.shard }}/32)
     runs-on: ubuntu-latest
     strategy:
@@ -212,6 +221,7 @@ jobs:
       - run: cargo hack test --manifest-path tools/stability/Cargo.toml --feature-powerset --partition ${{ matrix.shard }}/32
 
   lint:
+    if: github.repository_owner == 'imazen'
     name: fmt, clippy, docs
     runs-on: ubuntu-latest
     steps:
@@ -239,6 +249,7 @@ jobs:
           RUSTDOCFLAGS: -D warnings
 
   package:
+    if: github.repository_owner == 'imazen'
     name: cargo package (builds the tarball crates.io would get)
     runs-on: ubuntu-latest
     steps:
@@ -253,6 +264,7 @@ jobs:
           test "$size" -le 60000
 
   bench-build:
+    if: github.repository_owner == 'imazen'
     name: Bench compile (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -267,6 +279,7 @@ jobs:
       - run: cargo bench --no-run --no-default-features --features std,xxh3,xxh32,xxh64,rapidhash
 
   fuzz-build:
+    if: github.repository_owner == 'imazen'
     name: Fuzz targets compile
     runs-on: ubuntu-latest
     steps:
@@ -279,6 +292,7 @@ jobs:
         working-directory: fuzz
 
   api-doc:
+    if: github.repository_owner == 'imazen'
     name: Public-API snapshot is current
     runs-on: ubuntu-latest
     steps:
@@ -298,6 +312,7 @@ jobs:
           ZEN_API_DOC_TOOLCHAIN: nightly-2026-10-12
 
   coverage:
+    if: github.repository_owner == 'imazen'
     name: Coverage
     runs-on: ubuntu-latest
     steps:
@@ -317,6 +332,7 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   deny:
+    if: github.repository_owner == 'imazen'
     name: cargo deny (advisory)
     runs-on: ubuntu-latest
     continue-on-error: true
