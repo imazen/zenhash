@@ -226,7 +226,7 @@ fn consume_scalar(
 // ---------------------------------------------------------------------------
 // x86-64
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
 mod x86 {
     use archmage::prelude::*;
 
@@ -293,7 +293,7 @@ mod x86 {
         acc
     }
 
-    /// SSE2 is the x86-64 baseline, so `incant!` reaches this tier without a
+    /// When SSE2 is part of the target baseline, `incant!` reaches this tier without a
     /// CPU check. Out of line, it keeps its register saves out of the
     /// dispatcher's path to the AVX2 kernel (see CLAUDE.md).
     #[inline(never)]
@@ -496,7 +496,7 @@ mod x86 {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
 use x86::*;
 
 // ---------------------------------------------------------------------------

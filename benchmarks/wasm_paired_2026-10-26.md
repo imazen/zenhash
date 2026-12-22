@@ -35,4 +35,4 @@ run-heavy: done rc=0 30s | peak-RSS 0.18GiB | min-avail 14852MiB | peak-load 0.3
 ```
 
 Raw logs and JSON are outside git under
-`/mnt/v/output/zenhash/arm-wasm-2026-10-26/paired-wasm.{log,json}`.
+`arm-wasm-2026-10-26/paired-wasm.{log,json}`.

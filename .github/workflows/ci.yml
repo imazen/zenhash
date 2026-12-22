@@ -136,13 +136,13 @@ jobs:
 
   no-std:
     if: github.repository_owner == 'imazen'
-    name: no_std (thumbv7em-none-eabihf)
+    name: no_std (Thumb and x86-64)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: thumbv7em-none-eabihf
+          targets: thumbv7em-none-eabihf,x86_64-unknown-none
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --target thumbv7em-none-eabihf --no-default-features
       - run: cargo check --target thumbv7em-none-eabihf --no-default-features --features xxh3
@@ -150,6 +150,10 @@ jobs:
       - run: cargo check --target thumbv7em-none-eabihf --no-default-features --features murmur3
       - run: cargo check --target thumbv7em-none-eabihf --no-default-features --features fnv
       - run: cargo check --target thumbv7em-none-eabihf --no-default-features --features fxhash
+      - name: Build XXH3 on soft-float x86-64 and on the SSE2 host
+        run: |
+          cargo build --lib --target x86_64-unknown-none --no-default-features --features xxh3
+          RUSTFLAGS="$RUSTFLAGS -C target-feature=+sse2" cargo build --lib --target x86_64-unknown-linux-gnu --no-default-features --features xxh3
 
   msrv:
     if: github.repository_owner == 'imazen'
