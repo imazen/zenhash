@@ -89,7 +89,7 @@ Scalar module: `1c578bc97707a69b0da97c087edcc57c587e87b5b96a931dab1bb028fdaaac7f
 SIMD module: `370ffce85a1bb0cd81b3133bd27d439fe9f5c75c9bab9ff1c3895f449bd6d4b7`.
 
 Raw artifacts are retained outside git under
-`/mnt/v/output/zenhash/arm-wasm-2026-10-26/`:
+`arm-wasm-2026-10-26/`:
 
 - `baseline.log` SHA-256 `c6c3deb6e380d5bdff2224b704a14e04cd6c3abe979e6c0d4690ae47a79fc8fc`.
 - `baseline.json` SHA-256 `98530080151caee168d365f5a60c1204d3abe03d99676fa57190fdc640cab020`.
